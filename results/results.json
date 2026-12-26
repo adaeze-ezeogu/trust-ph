@@ -1,0 +1,581 @@
+{
+  "version": "0.1.0",
+  "software": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1"
+  },
+  "cohort": {
+    "n": 11907,
+    "need_events": 1266,
+    "need_rate": 0.1063,
+    "median_age": 53.0,
+    "train": 7144,
+    "calibration": 2381,
+    "test": 2382,
+    "new_onset": {
+      "type_2_diabetes": 135,
+      "hypertension": 312,
+      "ischemic_heart_disease": 391,
+      "myocardial_infarction": 104,
+      "heart_failure": 113,
+      "atrial_fibrillation": 37,
+      "stroke": 27,
+      "chronic_kidney_disease": 213,
+      "copd": 32
+    },
+    "missing": {
+      "hba1c": 0.4352,
+      "glucose": 0.422,
+      "ldl": 0.1819,
+      "hdl": 0.1819,
+      "triglycerides": 0.1819,
+      "egfr": 0.4817
+    }
+  },
+  "selection": {
+    "logistic_regression": {
+      "cv_auroc": 0.6833,
+      "cv_brier": 0.0915
+    },
+    "gradient_boosting": {
+      "cv_auroc": 0.6806,
+      "cv_brier": 0.0915
+    }
+  },
+  "selected_model": "logistic_regression",
+  "performance": {
+    "n": 2382,
+    "events": 253,
+    "prevalence": 0.1062,
+    "auroc": 0.686,
+    "auprc": 0.2069,
+    "brier": 0.0907,
+    "calibration_slope": 0.9665,
+    "observed_expected": 0.9951,
+    "auroc_ci": [
+      0.6523,
+      0.7214
+    ],
+    "oe_ci": [
+      0.8811,
+      1.1133
+    ],
+    "slope_ci": [
+      0.7833,
+      1.1692
+    ],
+    "age_only_auroc": 0.6027
+  },
+  "calibration_deciles": [
+    {
+      "predicted": 0.0318,
+      "observed": 0.0335
+    },
+    {
+      "predicted": 0.0445,
+      "observed": 0.0294
+    },
+    {
+      "predicted": 0.0559,
+      "observed": 0.0588
+    },
+    {
+      "predicted": 0.0685,
+      "observed": 0.063
+    },
+    {
+      "predicted": 0.0816,
+      "observed": 0.1092
+    },
+    {
+      "predicted": 0.0962,
+      "observed": 0.1176
+    },
+    {
+      "predicted": 0.115,
+      "observed": 0.084
+    },
+    {
+      "predicted": 0.138,
+      "observed": 0.1471
+    },
+    {
+      "predicted": 0.1733,
+      "observed": 0.1723
+    },
+    {
+      "predicted": 0.2622,
+      "observed": 0.2469
+    }
+  ],
+  "target_comparison": {
+    "selection_fraction": 0.1,
+    "need_captured_by_need_model": 0.2332,
+    "need_captured_by_cost_model": 0.0514,
+    "difference_ci": [
+      0.1306,
+      0.2453
+    ],
+    "need_rate_in_need_selected": 0.2479,
+    "need_rate_in_cost_selected": 0.0546,
+    "cost_model_auroc_for_top_decile_cost": 0.8752,
+    "cost_model_auroc_for_need": 0.4712,
+    "overlap_of_selected": 0.042
+  },
+  "subgroups": [
+    {
+      "attribute": "sex",
+      "group": "F",
+      "n": 1212,
+      "events": 120,
+      "need_rate": 0.099,
+      "mean_predicted": 0.0999,
+      "observed_expected": 0.9915,
+      "selection_rate": 0.0924,
+      "sensitivity_at_selection": 0.1667,
+      "evaluable": true,
+      "auroc": 0.6635,
+      "auroc_ci": [
+        0.6201,
+        0.7051
+      ],
+      "oe_ci": [
+        0.8241,
+        1.1489
+      ]
+    },
+    {
+      "attribute": "sex",
+      "group": "M",
+      "n": 1170,
+      "events": 133,
+      "need_rate": 0.1137,
+      "mean_predicted": 0.1138,
+      "observed_expected": 0.9985,
+      "selection_rate": 0.1077,
+      "sensitivity_at_selection": 0.2932,
+      "evaluable": true,
+      "auroc": 0.7088,
+      "auroc_ci": [
+        0.66,
+        0.7555
+      ],
+      "oe_ci": [
+        0.842,
+        1.1459
+      ]
+    },
+    {
+      "attribute": "race",
+      "group": "black",
+      "n": 853,
+      "events": 96,
+      "need_rate": 0.1125,
+      "mean_predicted": 0.1034,
+      "observed_expected": 1.0887,
+      "selection_rate": 0.0914,
+      "sensitivity_at_selection": 0.1771,
+      "evaluable": true,
+      "auroc": 0.679,
+      "auroc_ci": [
+        0.6217,
+        0.7316
+      ],
+      "oe_ci": [
+        0.8742,
+        1.291
+      ]
+    },
+    {
+      "attribute": "race",
+      "group": "other",
+      "n": 163,
+      "events": 17,
+      "need_rate": 0.1043,
+      "mean_predicted": 0.11,
+      "observed_expected": 0.9484,
+      "selection_rate": 0.0982,
+      "sensitivity_at_selection": 0.2941,
+      "evaluable": false,
+      "auroc": null,
+      "auroc_ci": null,
+      "oe_ci": null
+    },
+    {
+      "attribute": "race",
+      "group": "white",
+      "n": 1366,
+      "events": 140,
+      "need_rate": 0.1025,
+      "mean_predicted": 0.1084,
+      "observed_expected": 0.9451,
+      "selection_rate": 0.1054,
+      "sensitivity_at_selection": 0.2643,
+      "evaluable": true,
+      "auroc": 0.6953,
+      "auroc_ci": [
+        0.6523,
+        0.7353
+      ],
+      "oe_ci": [
+        0.7956,
+        1.0918
+      ]
+    },
+    {
+      "attribute": "age_band",
+      "group": "18-44",
+      "n": 919,
+      "events": 49,
+      "need_rate": 0.0533,
+      "mean_predicted": 0.0699,
+      "observed_expected": 0.7623,
+      "selection_rate": 0.0065,
+      "sensitivity_at_selection": 0.0,
+      "evaluable": true,
+      "auroc": 0.6814,
+      "auroc_ci": [
+        0.6058,
+        0.7553
+      ],
+      "oe_ci": [
+        0.5664,
+        0.9771
+      ]
+    },
+    {
+      "attribute": "age_band",
+      "group": "45-64",
+      "n": 651,
+      "events": 94,
+      "need_rate": 0.1444,
+      "mean_predicted": 0.1343,
+      "observed_expected": 1.0753,
+      "selection_rate": 0.1505,
+      "sensitivity_at_selection": 0.2766,
+      "evaluable": true,
+      "auroc": 0.6068,
+      "auroc_ci": [
+        0.5412,
+        0.674
+      ],
+      "oe_ci": [
+        0.8776,
+        1.2495
+      ]
+    },
+    {
+      "attribute": "age_band",
+      "group": "65+",
+      "n": 812,
+      "events": 110,
+      "need_rate": 0.1355,
+      "mean_predicted": 0.1263,
+      "observed_expected": 1.0728,
+      "selection_rate": 0.165,
+      "sensitivity_at_selection": 0.3,
+      "evaluable": true,
+      "auroc": 0.6681,
+      "auroc_ci": [
+        0.6099,
+        0.7211
+      ],
+      "oe_ci": [
+        0.8808,
+        1.2726
+      ]
+    },
+    {
+      "attribute": "county_size",
+      "group": "50,000 or more",
+      "n": 2043,
+      "events": 220,
+      "need_rate": 0.1077,
+      "mean_predicted": 0.1071,
+      "observed_expected": 1.0058,
+      "selection_rate": 0.1013,
+      "sensitivity_at_selection": 0.2364,
+      "evaluable": true,
+      "auroc": 0.6913,
+      "auroc_ci": [
+        0.6543,
+        0.7263
+      ],
+      "oe_ci": [
+        0.8898,
+        1.1308
+      ]
+    },
+    {
+      "attribute": "county_size",
+      "group": "under 50,000",
+      "n": 339,
+      "events": 33,
+      "need_rate": 0.0973,
+      "mean_predicted": 0.1047,
+      "observed_expected": 0.9294,
+      "selection_rate": 0.0914,
+      "sensitivity_at_selection": 0.2121,
+      "evaluable": true,
+      "auroc": 0.6496,
+      "auroc_ci": [
+        0.5446,
+        0.7489
+      ],
+      "oe_ci": [
+        0.6665,
+        1.2356
+      ]
+    }
+  ],
+  "subgroup_auroc_gaps": {
+    "age_band": 0.0746,
+    "county_size": 0.0417,
+    "race": 0.0163,
+    "sex": 0.0453
+  },
+  "need_found_gaps": {
+    "sex": {
+      "groups": [
+        "M",
+        "F"
+      ],
+      "found": [
+        0.2932,
+        0.1667
+      ],
+      "difference": 0.1266,
+      "difference_ci": [
+        0.0132,
+        0.2271
+      ]
+    },
+    "race": {
+      "groups": [
+        "white",
+        "black"
+      ],
+      "found": [
+        0.2643,
+        0.1771
+      ],
+      "difference": 0.0872,
+      "difference_ci": [
+        -0.0198,
+        0.1961
+      ]
+    }
+  },
+  "explanations": {
+    "mean_abs_shap": {
+      "age": 0.5222,
+      "had_ischemic_heart_disease": 0.3823,
+      "female": 0.1693,
+      "sbp": 0.1594,
+      "had_hypertension": 0.1393,
+      "prediabetes": 0.1382,
+      "had_type_2_diabetes": 0.1242,
+      "had_chronic_kidney_disease": 0.105,
+      "obesity": 0.1009,
+      "n_chronic": 0.092,
+      "hdl": 0.0816,
+      "dbp": 0.0581,
+      "ever_smoked": 0.0578,
+      "had_myocardial_infarction": 0.0417,
+      "ldl": 0.0348,
+      "active_meds": 0.0253,
+      "triglycerides": 0.025,
+      "bmi": 0.0245,
+      "hba1c": 0.0234,
+      "had_atrial_fibrillation": 0.0212,
+      "had_copd": 0.0186,
+      "had_heart_failure": 0.0146,
+      "glucose": 0.0109,
+      "had_stroke": 0.008,
+      "visits_12m": 0.0057,
+      "egfr": 0.0047,
+      "ed_12m": 0.0033,
+      "inpatient_12m": 0.0
+    },
+    "topk_jaccard": 0.5242,
+    "rank_spearman": 0.7789,
+    "topk_frequency": {
+      "age": 1.0,
+      "had_ischemic_heart_disease": 1.0,
+      "sbp": 0.7,
+      "female": 0.6,
+      "prediabetes": 0.55,
+      "had_type_2_diabetes": 0.45,
+      "had_hypertension": 0.2,
+      "obesity": 0.15,
+      "had_chronic_kidney_disease": 0.15,
+      "ever_smoked": 0.05,
+      "dbp": 0.05,
+      "n_chronic": 0.05,
+      "active_meds": 0.05
+    },
+    "directions": {
+      "age": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      },
+      "bmi": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      },
+      "sbp": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      },
+      "hba1c": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      },
+      "glucose": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      },
+      "ldl": {
+        "expected": 1,
+        "observed": -1.0,
+        "agrees": false
+      },
+      "triglycerides": {
+        "expected": 1,
+        "observed": -1.0,
+        "agrees": false
+      },
+      "hdl": {
+        "expected": -1,
+        "observed": -1.0,
+        "agrees": true
+      },
+      "egfr": {
+        "expected": -1,
+        "observed": -1.0,
+        "agrees": true
+      },
+      "ever_smoked": {
+        "expected": 1,
+        "observed": -1.0,
+        "agrees": false
+      },
+      "prediabetes": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      },
+      "obesity": {
+        "expected": 1,
+        "observed": 1.0,
+        "agrees": true
+      }
+    }
+  },
+  "privacy": {
+    "copula": {
+      "auroc_trained_on_reference": 0.686,
+      "auroc_trained_on_synthetic": 0.6681,
+      "auroc_loss": 0.0179,
+      "membership_inference": {
+        "auc": 0.5037,
+        "tpr_at_1pct_fpr": 0.013,
+        "exact_matches": 0,
+        "exact_matches_nonmembers": 0,
+        "auc_ci": [
+          0.4909,
+          0.5172
+        ]
+      },
+      "fidelity": {
+        "max_standardized_mean_difference": 0.1356,
+        "mean_abs_correlation_difference": 0.0682,
+        "continuous_features": 14
+      }
+    },
+    "leaky_positive_control": {
+      "auroc_trained_on_reference": 0.686,
+      "auroc_trained_on_synthetic": 0.686,
+      "auroc_loss": 0.0,
+      "membership_inference": {
+        "auc": 1.0,
+        "tpr_at_1pct_fpr": 1.0,
+        "exact_matches": 0,
+        "exact_matches_nonmembers": 0,
+        "auc_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "fidelity": {
+        "max_standardized_mean_difference": 0.0003,
+        "mean_abs_correlation_difference": 0.0001,
+        "continuous_features": 14
+      }
+    }
+  },
+  "gates": [
+    {
+      "check": "Discrimination (AUROC)",
+      "value": 0.686,
+      "threshold": ">= 0.7",
+      "passed": false
+    },
+    {
+      "check": "Calibration slope",
+      "value": 0.9665,
+      "threshold": "[0.8, 1.25]",
+      "passed": true
+    },
+    {
+      "check": "Observed/expected ratio",
+      "value": 0.9951,
+      "threshold": "[0.8, 1.25]",
+      "passed": true
+    },
+    {
+      "check": "Largest subgroup AUROC gap",
+      "value": 0.0746,
+      "threshold": "<= 0.05",
+      "passed": false
+    },
+    {
+      "check": "Subgroups outside O/E range",
+      "value": 1,
+      "threshold": "0",
+      "passed": false
+    },
+    {
+      "check": "Explanation stability (top-5 Jaccard)",
+      "value": 0.5242,
+      "threshold": ">= 0.6",
+      "passed": false
+    },
+    {
+      "check": "Synthetic-data AUROC loss",
+      "value": 0.0179,
+      "threshold": "<= 0.05",
+      "passed": true
+    },
+    {
+      "check": "Membership-inference AUC",
+      "value": 0.5037,
+      "threshold": "<= 0.55",
+      "passed": true
+    }
+  ],
+  "gate_notes": {
+    "subgroups_outside_oe": [
+      "age_band: 18-44"
+    ],
+    "subgroups_not_evaluable": [
+      "race: other"
+    ]
+  }
+}

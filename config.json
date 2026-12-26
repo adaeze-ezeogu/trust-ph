@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "seed": 20261223,
+  "index_date": "2022-12-31",
+  "outcome_start": "2023-01-01",
+  "outcome_end": "2025-12-31",
+  "min_age": 18,
+  "lookback_active_years": 3,
+  "small_county_population": 50000,
+  "split": {"train": 0.6, "calibration": 0.2, "test": 0.2},
+  "selection_fraction": 0.10,
+  "bootstrap_ci": 1000,
+  "stability_refits": 20,
+  "top_k_drivers": 5,
+  "min_subgroup_n": 100,
+  "min_subgroup_events": 20,
+  "gates": {
+    "auroc_min": 0.70,
+    "calibration_slope": [0.80, 1.25],
+    "observed_expected": [0.80, 1.25],
+    "subgroup_auroc_gap_max": 0.05,
+    "subgroup_observed_expected": [0.80, 1.25],
+    "topk_jaccard_min": 0.60,
+    "tstr_auroc_loss_max": 0.05,
+    "membership_auc_max": 0.55
+  }
+}
